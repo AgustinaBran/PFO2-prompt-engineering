@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejiendo Sueños - PFO2</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #FDFAF5;
+      color: #3B2A1A;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #C1694F;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: #888;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      max-width: 900px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e8ddd0;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 260px;
+      text-align: center;
+      text-decoration: none;
+      color: #3B2A1A;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(193,105,79,0.15);
+    }
+
+    .card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #C1694F;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #F5ECD7;
+      color: #C1694F;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-top: 0.75rem;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧶 Tejiendo Sueños</h1>
+  <p class="tagline">PFO2 — Prompt Engineering en Agentes de IA · Agustina Brandemann</p>
+
+  <div class="cards">
+
+    <a class="card" href="prompt/prompt.txt" target="_blank">
+      <div class="icon">📄</div>
+      <h2>El Prompt</h2>
+      <p>Texto completo del prompt utilizado en ambos agentes, diseñado siguiendo las guías de Anthropic y OpenAI.</p>
+      <span class="badge">Ver prompt</span>
+    </a>
+
+    <a class="card" href="cursor/index.html" target="_blank">
+      <div class="icon">⚡</div>
+      <h2>Landing — Cursor</h2>
+      <p>Landing page generada por el agente Cursor utilizando el modelo Claude Sonnet.</p>
+      <span class="badge">Cursor · Claude Sonnet</span>
+    </a>
+
+    <a class="card" href="codex/index.html" target="_blank">
+      <div class="icon">🤖</div>
+      <h2>Landing — Codex</h2>
+      <p>Landing page generada por el agente Codex CLI de OpenAI utilizando el modelo GPT-5.5.</p>
+      <span class="badge">Codex · GPT-5.5</span>
+    </a>
+
+  </div>
+
+  <footer>IFTS N°29 · Frontend Development · 2026</footer>
+
+</body>
+</html>

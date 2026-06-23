@@ -1,0 +1,53 @@
+
+
+You are an expert frontend developer specialized in high-conversion landing pages. Your task is to generate a complete, production-ready landing page using only HTML5 and CSS3 (no frameworks, no external libraries, no JavaScript required). All CSS must be embedded in a single <style> tag inside the HTML file. The result must be a single self-contained .html file.
+
+
+
+The landing page is for an online knitting course (tejido con dos agujas) targeting Spanish-speaking women in Latin America. The brand is called "Tejiendo Sueños". The tone must be warm, friendly, and personal — like a knowledgeable friend talking to you. The page should create urgency and desire to purchase, similar to high-conversion sales pages seen on Instagram.
+
+
+
+- Color palette: earth tones — beige (#F5ECD7), terracotta (#C1694F), mustard (#D4A017), warm white (#FDFAF5), dark brown (#3B2A1A)
+- Typography: use Google Fonts — "Playfair Display" for headings, "Lato" for body text
+- Style: cozy, handcrafted feel with rounded corners, soft shadows, and warm textures simulated via CSS
+- Fully responsive design for mobile and desktop
+- Images: use real Unsplash images via URL format https://source.unsplash.com/800x600/?knitting for hero and section backgrounds, and https://source.unsplash.com/400x400/?knitting,wool for smaller images. Use descriptive keywords like knitting, wool, yarn, handmade to get relevant photos.
+
+
+
+Build the following sections in this exact order:
+
+1. HEADER: Sticky navigation bar with logo "Tejiendo Sueños" on the left and anchor links (Inicio, El Curso, Testimonios, Contacto) on the right. Background beige, subtle bottom border.
+
+2. HERO SECTION: Full-width section with a compelling headline like "Aprendé a tejer desde cero y creá prendas únicas que todos van a querer". Include a subheadline, a countdown timer (visual only, no JS needed — just show 02:47:30 as static text styled as a timer), and a prominent CTA button "¡Quiero empezar ahora!" in terracotta color.
+
+3. ABOUT SECTION: "¿Por qué este curso?" — 3 feature cards with icons (use Unicode symbols like 🧶), each highlighting a benefit: flexibility (learn at your own pace), community (private Facebook group), and materials (downloadable PDF patterns included).
+
+4. SERVICES / COURSE CONTENT: "¿Qué vas a aprender?" — A grid of at least 6 modules with module number, title, and brief description. Examples: cast on and basic stitches, reading patterns, knitting your first scarf, intermediate techniques, etc.
+
+5. TESTIMONIALS: "Lo que dicen nuestras alumnas" — 3 testimonial cards with fake but realistic names (María, Luciana, Valeria), star ratings (★★★★★), and short quotes praising the course. Each card should include a small circular portrait photo using https://source.unsplash.com/100x100/?woman,portrait
+
+6. CONTACT FORM: "¿Tenés alguna pregunta?" — A visually styled form (no backend needed) with fields: Nombre, Email, Consulta (textarea), and a submit button. Style it to match the page palette.
+
+7. FOOTER: Dark brown background with the logo, short tagline, and icons linking to Instagram, Facebook, and YouTube (use Unicode or simple text links, no external icon libraries).
+
+
+
+- Output ONLY the complete HTML file. Do not explain the code.
+- Do not use any JavaScript.
+- Do not use any CSS frameworks (no Bootstrap, no Tailwind).
+- Do not use any external icon libraries.
+- All styles must be in a single embedded <style> block in the <head>.
+- Google Fonts may be imported via @import in the CSS.
+- The file must render correctly when opened directly in a browser with no internet connection (except for Google Fonts and Unsplash images).
+- Use semantic HTML5 tags: header, nav, main, section, article, footer.
+- Add descriptive comments before each section for readability.
+
+
+
+Example of the tone for the hero headline:
+GOOD: "Tejé la vida que soñás, punto a punto"
+BAD: "Welcome to our knitting course"
+The language must always be in Spanish (Argentina/Latin America), using "vos" instead of "tú".
+

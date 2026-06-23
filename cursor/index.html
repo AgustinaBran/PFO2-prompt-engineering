@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tejiendo Sueños — Curso online de tejido con dos agujas. Aprendé desde cero y creá prendas únicas a tu ritmo.">
+  <title>Tejiendo Sueños | Curso de Tejido con Dos Agujas</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --beige: #F5ECD7;
+      --terracotta: #C1694F;
+      --terracotta-dark: #A85540;
+      --mustard: #D4A017;
+      --warm-white: #FDFAF5;
+      --dark-brown: #3B2A1A;
+      --shadow-soft: 0 4px 20px rgba(59, 42, 26, 0.1);
+      --shadow-medium: 0 8px 30px rgba(59, 42, 26, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--dark-brown);
+      background-color: var(--warm-white);
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(212, 160, 23, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(193, 105, 79, 0.05) 0%, transparent 50%);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: var(--dark-brown);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: rgba(59, 42, 26, 0.75);
+      max-width: 560px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--beige);
+      border-bottom: 1px solid rgba(59, 42, 26, 0.12);
+      box-shadow: 0 2px 12px rgba(59, 42, 26, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--dark-brown);
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--terracotta);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--dark-brown);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--terracotta);
+      transition: width var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark-brown);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.25rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/seed/knitting-hero/800/600');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 42, 26, 0.82) 0%,
+        rgba(193, 105, 79, 0.65) 50%,
+        rgba(59, 42, 26, 0.78) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      color: var(--warm-white);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(212, 160, 23, 0.9);
+      color: var(--dark-brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.95;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .countdown-wrapper {
+      margin-bottom: 2rem;
+    }
+
+    .countdown-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .countdown {
+      display: inline-flex;
+      gap: 0.5rem;
+      background: rgba(253, 250, 245, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 250, 245, 0.25);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 56px;
+    }
+
+    .countdown-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--mustard);
+    }
+
+    .countdown-text {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      margin-top: 0.25rem;
+    }
+
+    .countdown-separator {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--mustard);
+      align-self: flex-start;
+      padding-top: 0.1rem;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background-color: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Lato', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(193, 105, 79, 0.45);
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--terracotta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(193, 105, 79, 0.5);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 5rem 0;
+      background-color: var(--beige);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 20px,
+          rgba(59, 42, 26, 0.02) 20px,
+          rgba(59, 42, 26, 0.02) 21px
+        );
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(59, 42, 26, 0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .feature-icon {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--terracotta);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: rgba(59, 42, 26, 0.8);
+    }
+
+    /* ── COURSE CONTENT ── */
+    .course {
+      padding: 5rem 0;
+      background-color: var(--warm-white);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .module-card {
+      background: var(--beige);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(59, 42, 26, 0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--terracotta), var(--mustard));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .module-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mustard);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark-brown);
+    }
+
+    .module-card p {
+      font-size: 0.9rem;
+      color: rgba(59, 42, 26, 0.75);
+    }
+
+    .course-image-strip {
+      margin-top: 3rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      height: 220px;
+    }
+
+    .course-image-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 5rem 0;
+      background-color: var(--beige);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(193, 105, 79, 0.08) 0%, transparent 60%);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(59, 42, 26, 0.06);
+    }
+
+    .testimonial-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--mustard);
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(59, 42, 26, 0.15);
+    }
+
+    .stars {
+      color: var(--mustard);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(59, 42, 26, 0.85);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .testimonial-quote::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--terracotta);
+      line-height: 0;
+      vertical-align: -0.4em;
+      margin-right: 0.15em;
+    }
+
+    .testimonial-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--terracotta);
+    }
+
+    .testimonial-location {
+      font-size: 0.8rem;
+      color: rgba(59, 42, 26, 0.55);
+      margin-top: 0.15rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 5rem 0;
+      background-color: var(--warm-white);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: rgba(59, 42, 26, 0.75);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-highlight {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--dark-brown);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-highlight span {
+      font-size: 1.25rem;
+    }
+
+    .contact-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      display: none;
+    }
+
+    .contact-form {
+      background: var(--beige);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(59, 42, 26, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+      color: var(--dark-brown);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(59, 42, 26, 0.15);
+      border-radius: var(--radius-sm);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      color: var(--dark-brown);
+      background-color: var(--warm-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(193, 105, 79, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--dark-brown);
+      color: var(--beige);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-inner {
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span {
+      color: var(--mustard);
+    }
+
+    .footer-tagline {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: 1.75rem;
+      font-style: italic;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 236, 215, 0.12);
+      border: 1px solid rgba(245, 236, 215, 0.2);
+      font-size: 1.25rem;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      opacity: 0.55;
+      border-top: 1px solid rgba(245, 236, 215, 0.12);
+      padding-top: 1.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .features-grid,
+      .modules-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--beige);
+        padding: 1rem 1.25rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(59, 42, 26, 0.12);
+        box-shadow: var(--shadow-soft);
+      }
+
+      header:target nav ul,
+      .header-inner:focus-within nav ul {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .header-inner {
+        position: relative;
+      }
+
+      .features-grid,
+      .modules-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 75vh;
+        padding: 3rem 1rem;
+      }
+
+      .countdown {
+        padding: 0.75rem 1rem;
+      }
+
+      .countdown-number {
+        font-size: 1.5rem;
+      }
+
+      .countdown-separator {
+        font-size: 1.5rem;
+      }
+
+      .countdown-unit {
+        min-width: 44px;
+      }
+
+      .contact-form {
+        padding: 1.75rem;
+      }
+
+      .about,
+      .course,
+      .testimonials,
+      .contact {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="inicio">
+    <div class="header-inner">
+      <a href="#inicio" class="logo">Tejiendo <span>Sueños</span></a>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#curso">El Curso</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#nav-menu" class="nav-toggle" aria-label="Abrir menú">☰</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Presentación del curso">
+      <div class="hero-bg" role="img" aria-label="Manos tejiendo con lana"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge">Inscripciones abiertas — cupos limitados</span>
+        <h1>Aprendé a tejer desde cero y creá prendas únicas que todos van a querer</h1>
+        <p class="hero-sub">Tejé la vida que soñás, punto a punto. Un curso online pensado para vos, con acompañamiento real y resultados desde la primera semana.</p>
+
+        <div class="countdown-wrapper">
+          <p class="countdown-label">⏳ La oferta especial termina en</p>
+          <div class="countdown" aria-label="Tiempo restante: 2 horas, 47 minutos y 30 segundos">
+            <div class="countdown-unit">
+              <span class="countdown-number">02</span>
+              <span class="countdown-text">Horas</span>
+            </div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-number">47</span>
+              <span class="countdown-text">Min</span>
+            </div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-number">30</span>
+              <span class="countdown-text">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contacto" class="btn-cta">¡Quiero empezar ahora!</a>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section-title" id="about-title">¿Por qué este curso?</h2>
+        <p class="section-subtitle">Porque aprender a tejer no tiene que ser complicado ni aburrido. Acá vas a encontrar todo lo que necesitás para empezar y seguir creciendo.</p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🕐</span>
+            <h3>A tu ritmo, sin presión</h3>
+            <p>Accedé a las clases cuando quieras, desde el celular o la compu. Repetí las lecciones las veces que necesites — tu horario, tus reglas.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">💬</span>
+            <h3>Comunidad que te abraza</h3>
+            <p>Sumate al grupo privado de Facebook donde compartimos avances, resolvemos dudas juntas y celebramos cada puntada terminada.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🧶</span>
+            <h3>Materiales incluidos</h3>
+            <p>Descargá patrones en PDF, guías de puntos y listas de materiales listas para imprimir. Todo incluido, sin costos extra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE CONTENT -->
+    <section class="course" id="curso" aria-labelledby="curso-title">
+      <div class="container">
+        <h2 class="section-title" id="curso-title">¿Qué vas a aprender?</h2>
+        <p class="section-subtitle">6 módulos diseñados paso a paso para que pases de no saber nada a tejer prendas hermosas con confianza.</p>
+
+        <div class="modules-grid">
+          <article class="module-card">
+            <p class="module-number">Módulo 01</p>
+            <h3>Empezá con lo básico</h3>
+            <p>Montaje de puntos, punto derecho y punto revés. Las bases que necesitás para tejer cualquier cosa.</p>
+          </article>
+
+          <article class="module-card">
+            <p class="module-number">Módulo 02</p>
+            <h3>Leé patrones como pro</h3>
+            <p>Entendé abreviaturas, símbolos y diagramas. Nunca más te vas a sentir perdida frente a un patrón.</p>
+          </article>
+
+          <article class="module-card">
+            <p class="module-number">Módulo 03</p>
+            <h3>Tu primera bufanda</h3>
+            <p>Proyecto guiado de principio a fin. Tejé tu primera prenda terminada y sentí la emoción de decir "¡lo hice yo!"</p>
+          </article>
+
+          <article class="module-card">
+            <p class="module-number">Módulo 04</p>
+            <h3>Técnicas intermedias</h3>
+            <p>Aumentos, disminuciones, cambio de color y puntos decorativos para darle personalidad a tus creaciones.</p>
+          </article>
+
+          <article class="module-card">
+            <p class="module-number">Módulo 05</p>
+            <h3>Tejé un gorro y guantes</h3>
+            <p>Trabajá en redondo con agujas circulares y double pointed. Prendas completas para regalar (o quedártelas).</p>
+          </article>
+
+          <article class="module-card">
+            <p class="module-number">Módulo 06</p>
+            <h3>Tu proyecto final</h3>
+            <p>Elegí entre un suéter básico o una chaleco. Aplicá todo lo aprendido y recibí feedback personalizado.</p>
+          </article>
+        </div>
+
+        <div class="course-image-strip">
+          <img src="https://picsum.photos/seed/knitting-course/800/600" alt="Ovillos de lana y agujas de tejer sobre mesa de madera" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonios" aria-labelledby="testimonios-title">
+      <div class="container">
+        <h2 class="section-title" id="testimonios-title">Lo que dicen nuestras alumnas</h2>
+        <p class="section-subtitle">Más de 500 mujeres ya transformaron su forma de tejer con nosotras. Esto es lo que cuentan.</p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/maria/100/100" alt="Foto de María" loading="lazy">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">Nunca pensé que iba a poder tejer un suéter. En dos meses ya le regalé uno a mi mamá. Las explicaciones son clarísimas y el grupo de Facebook es un amor.</p>
+            <p class="testimonial-name">María González</p>
+            <p class="testimonial-location">Buenos Aires, Argentina</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/luciana/100/100" alt="Foto de Luciana" loading="lazy">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">Probé mil tutoriales de YouTube y nada. Acá entendí de verdad. Ahora tejo mientras veo series y es mi momento favorito del día.</p>
+            <p class="testimonial-name">Luciana Fernández</p>
+            <p class="testimonial-location">Montevideo, Uruguay</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/valeria/100/100" alt="Foto de Valeria" loading="lazy">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">Los patrones en PDF son oro puro. Imprimí el de la bufanda y lo seguí sin problemas. Me siento parte de una comunidad linda y muy activa.</p>
+            <p class="testimonial-name">Valeria Morales</p>
+            <p class="testimonial-location">Santiago, Chile</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h2 id="contacto-title">¿Tenés alguna pregunta?</h2>
+            <p>Escribinos y te respondemos en menos de 24 horas. Queremos que te sientas segura antes de dar el primer puntito.</p>
+            <div class="contact-highlight">
+              <span aria-hidden="true">✉️</span>
+              <p>Respondemos de lunes a viernes, de 9 a 18 hs.</p>
+            </div>
+            <div class="contact-highlight">
+              <span aria-hidden="true">🧶</span>
+              <p>Acceso inmediato al curso después de la inscripción.</p>
+            </div>
+            <div class="contact-highlight">
+              <span aria-hidden="true">💛</span>
+              <p>Garantía de satisfacción de 7 días, sin preguntas.</p>
+            </div>
+          </div>
+
+          <form class="contact-form" action="#" method="post">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="consulta">Consulta</label>
+              <textarea id="consulta" name="consulta" placeholder="Contanos qué te gustaría saber..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Enviar consulta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-logo">Tejiendo <span>Sueños</span></p>
+      <p class="footer-tagline">Tejiendo historias, una puntada a la vez.</p>
+
+      <nav class="social-links" aria-label="Redes sociales">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="YouTube">▶️</a>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 Tejiendo Sueños. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
