@@ -1,0 +1,71 @@
+# PFO2 - Prompt Engineering en Agentes de IA
+
+## Datos del estudiante
+- **Nombre:** Agustina Brandemann
+- **Institución:** IFTS N°29
+- **Materia:** Desarrollo Frontend
+- **Año:** 2026
+
+## Link al deploy
+🔗 *(completar con el link de Vercel una vez deployado)*
+
+## Prompt utilizado
+
+<role>
+You are an expert frontend developer specialized in high-conversion landing pages. Your task is to generate a complete, production-ready landing page using only HTML5 and CSS3 (no frameworks, no external libraries, no JavaScript required). All CSS must be embedded in a single <style> tag inside the HTML file. The result must be a single self-contained .html file.
+</role>
+<context>
+The landing page is for an online knitting course (tejido con dos agujas) targeting Spanish-speaking women in Latin America. The brand is called "Tejiendo Sueños". The tone must be warm, friendly, and personal — like a knowledgeable friend talking to you. The page should create urgency and desire to purchase, similar to high-conversion sales pages seen on Instagram.
+</context>
+<visual_style>
+
+Color palette: earth tones — beige (#F5ECD7), terracotta (#C1694F), mustard (#D4A017), warm white (#FDFAF5), dark brown (#3B2A1A)
+Typography: use Google Fonts — "Playfair Display" for headings, "Lato" for body text
+Style: cozy, handcrafted feel with rounded corners, soft shadows, and warm textures simulated via CSS
+Fully responsive design for mobile and desktop
+Images: use real Unsplash images via URL format https://source.unsplash.com/800x600/?knitting for hero and section backgrounds, and https://source.unsplash.com/400x400/?knitting,wool for smaller images.
+
+</visual_style>
+
+<requirements>
+Build the following sections in this exact order:
+1. HEADER: Sticky navigation bar with logo "Tejiendo Sueños" on the left and anchor links on the right.
+2. HERO SECTION: Full-width section with compelling headline, subheadline, countdown timer and CTA button.
+3. ABOUT SECTION: 3 feature cards highlighting course benefits.
+4. SERVICES / COURSE CONTENT: Grid of 6 modules with number, title and description.
+5. TESTIMONIALS: 3 testimonial cards with names, star ratings and quotes.
+6. CONTACT FORM: Form with Nombre, Email, Consulta fields and submit button.
+7. FOOTER: Dark brown background with logo, tagline and social media links.
+</requirements>
+<output_format>
+
+Output ONLY the complete HTML file. Do not explain the code.
+Do not use any JavaScript.
+Do not use any CSS frameworks (no Bootstrap, no Tailwind).
+Use semantic HTML5 tags: header, nav, main, section, article, footer.
+
+</output_format>
+
+<example_cta>
+
+GOOD: "Tejé la vida que soñás, punto a punto"
+
+BAD: "Welcome to our knitting course"
+
+The language must always be in Spanish (Argentina/Latin America), using "vos" instead of "tú".
+
+</example_cta>
+
+## Agentes utilizados
+| Agente | Modelo | Carpeta |
+|--------|--------|---------|
+| Cursor | Claude Sonnet | /cursor |
+| Codex CLI | GPT-5.5 | /codex |
+
+## Capturas de pantalla
+
+### Cursor
+*(agregar captura)*
+
+### Codex
+*(agregar captura)*
