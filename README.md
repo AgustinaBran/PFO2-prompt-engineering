@@ -7,7 +7,7 @@
 - **Año:** 2026
 
 ## Link al deploy
-🔗 *(completar con el link de Vercel una vez deployado)*
+🔗 https://pfo-2-prompt-engineering.vercel.app/
 
 ## Prompt utilizado
 
@@ -65,7 +65,12 @@ The language must always be in Spanish (Argentina/Latin America), using "vos" in
 ## Capturas de pantalla
 
 ### Cursor
-*(agregar captura)*
+<img width="1920" height="1200" alt="Captura de pantalla 2026-06-22 220852" src="https://github.com/user-attachments/assets/e824b578-a378-4768-a931-e0080d2c5fae" />
+<img width="1920" height="1200" alt="Captura de pantalla 2026-06-22 220725" src="https://github.com/user-attachments/assets/142546a7-78ee-4bcc-be2f-a80d6b038632" />
+
 
 ### Codex
-*(agregar captura)*
+<img width="1920" height="1200" alt="Captura de pantalla 2026-06-22 220612" src="https://github.com/user-attachments/assets/8c0c2781-e5da-42c5-aaf9-8bbdbbf30564" />
+<img width="1920" height="1200" alt="Captura de pantalla 2026-06-22 220626" src="https://github.com/user-attachments/assets/ec1d755d-430b-4f68-aacc-95d2ac29586f" />
+
+
