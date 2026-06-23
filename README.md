@@ -56,6 +56,22 @@ The language must always be in Spanish (Argentina/Latin America), using "vos" in
 
 </example_cta>
 
+## Prompt utilizado (traducción al español)
+
+A continuación se presenta la traducción del prompt para mayor comprensión:
+
+**Rol:** Sos un desarrollador frontend experto especializado en landing pages de alta conversión. Tu tarea es generar una landing page completa usando solo HTML5 y CSS3, sin frameworks ni librerías externas. Todo el CSS debe estar embebido en una única etiqueta `<style>`. El resultado debe ser un único archivo .html autocontenido.
+
+**Contexto:** La landing page es para un curso online de tejido con dos agujas dirigido a mujeres hispanohablantes en América Latina. La marca se llama "Tejiendo Sueños". El tono debe ser cálido, amigable y personal. La página debe generar urgencia y deseo de compra, similar a las páginas de ventas que se ven en Instagram.
+
+**Estilo visual:** Paleta de tonos tierra — beige, terracota, mostaza. Tipografía Playfair Display para títulos y Lato para el cuerpo. Diseño responsive para mobile y desktop.
+
+**Secciones requeridas:** Header con navegación, Hero con CTA, sección de beneficios, contenido del curso en grilla, testimonios, formulario de contacto y footer.
+
+**Restricciones:** Sin JavaScript, sin frameworks CSS, usando etiquetas semánticas HTML5.
+
+**Ejemplo de tono:** ✅ "Tejé la vida que soñás, punto a punto" — ❌ "Welcome to our knitting course". Siempre en español con "vos".
+
 ## Agentes utilizados
 | Agente | Modelo | Carpeta |
 |--------|--------|---------|
